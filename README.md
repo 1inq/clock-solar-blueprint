@@ -8,6 +8,10 @@ An animated blueprint-style backdrop for Claude Code Desktop. It draws three thi
 
 The scene is rebuilt each time the backdrop is drawn, so the clock and planets start from the real moment.
 
+## Desktop only
+
+The theme turns on only in Claude Code Desktop. In the terminal (TUI), including a terminal panel inside the app, the installed plugin does nothing: no theme, no status line, no command.
+
 ## Where the globe points
 
 The globe centres itself on each viewer: the scene reads the viewer's own time zone (nothing is sent anywhere) and looks up a city in it from a table of about 130 zones in `hooks/scene.ts` (`CITIES`). A zone that is not in the table falls back to its UTC offset (longitude = offset x 15 degrees, latitude 35). Add a line to `CITIES` to pin another zone. Positions of the clock, solar system and globe are the constants at the top of the same file.
